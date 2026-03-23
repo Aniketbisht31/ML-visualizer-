@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Visualizer | Interactive Machine Learning</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <div class="app-container">
+        <aside class="sidebar">
+            <header>
+                <h1>ML Visualizer</h1>
+                <p>Interactive Algorithm Explorer</p>
+            </header>
+            
+            <nav class="algorithm-nav">
+                <button class="nav-btn active" data-algo="gd">Gradient Descent</button>
+                <button class="nav-btn" data-algo="kmeans">K-Means Clustering</button>
+                <button class="nav-btn" data-algo="logistic">Logistic Regression</button>
+                <button class="nav-btn" data-algo="svm">Linear SVM</button>
+                <button class="nav-btn" data-algo="dt">Decision Tree</button>
+                <button class="nav-btn" data-algo="knn">K-Nearest Neighbors</button>
+            </nav>
+
+            <div class="controls-section">
+                <h3>Parameters</h3>
+                <div id="controls-container">
+                    <!-- Controls will be injected here dynamically -->
+                </div>
+            </div>
+
+            <div class="actions">
+                <button id="play-pause" class="primary-btn">Play</button>
+                <button id="reset" class="secondary-btn">Reset</button>
+                <button id="step" class="secondary-btn">Next Step</button>
+            </div>
+
+            <div class="dataset-controls">
+                <h3>Dataset</h3>
+                <button id="generate-data" class="outline-btn">Generate Random</button>
+                <button id="clear-data" class="outline-btn">Clear Points</button>
+                <p class="hintText">Tip: Click on the plot to add custom points!</p>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div id="chart-container">
+                <svg id="main-plot"></svg>
+                <div id="overlay-stats"></div>
+            </div>
+            
+            <div class="info-panel">
+                <div class="info-header">
+                    <h2 id="algo-title">Gradient Descent (Linear Regression)</h2>
+                </div>
+                <div class="info-content" id="algo-description">
+                    <p>Gradient descent is an optimization algorithm used to find the minimum of a cost function. In linear regression, we use it to find the best-fitting line by iteratively updating the slope and intercept.</p>
+                </div>
+                <div class="math-panel" id="math-display">
+                    <!-- Equations will be injected here -->
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
